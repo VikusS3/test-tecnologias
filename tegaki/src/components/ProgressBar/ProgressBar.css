@@ -1,0 +1,79 @@
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 14px 32px 6px;
+  animation: fadeInDown 0.6s ease 0.2s both;
+  pointer-events: none;
+}
+
+.progress-track {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: rgba(201, 168, 76, 0.08);
+  overflow: visible;
+  margin-bottom: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-gold-dark), var(--accent-gold), var(--accent-gold-light));
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.progress-glow {
+  position: absolute;
+  top: -3px;
+  width: 6px;
+  height: 7px;
+  background: var(--accent-gold-light);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  box-shadow: 0 0 12px var(--accent-gold), 0 0 24px rgba(201, 168, 76, 0.3);
+  transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.progress-bar:hover .progress-glow {
+  opacity: 0.6;
+}
+
+.progress-chapters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chapter-marker {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--border-warm);
+  transition: all 0.4s ease;
+}
+
+.chapter-marker.read {
+  background: var(--accent-gold);
+  opacity: 0.5;
+}
+
+.chapter-marker.active {
+  background: var(--accent-gold-light);
+  opacity: 1;
+  box-shadow: 0 0 6px rgba(201, 168, 76, 0.4);
+  transform: scale(1.4);
+}
+
+@media (max-width: 576px) {
+  .progress-bar { padding: 10px 16px 4px; }
+
+  .progress-chapters { gap: 6px; }
+
+  .chapter-marker { width: 2px; height: 2px; }
+}

@@ -1,0 +1,124 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep: #141210;
+  --bg-page: #1c1916;
+  --bg-surface: #24201c;
+  --bg-elevated: #2d2823;
+  --bg-card: #332d27;
+
+  --text-base: #e8ddd0;
+  --text-body: #c9bbaa;
+  --text-secondary: #a0937e;
+  --text-muted: #7a6f5f;
+  --text-dim: #5a5247;
+
+  --accent-gold: #c9a84c;
+  --accent-gold-light: #e0c46a;
+  --accent-gold-dark: #a68a34;
+  --accent-ink: #4a5f7a;
+  --accent-rust: #8a4a3a;
+
+  --border-warm: #3d352e;
+  --border-gold: rgba(201, 168, 76, 0.3);
+
+  --shadow-page: rgba(0, 0, 0, 0.6) 0px 16px 48px;
+  --shadow-card: rgba(0, 0, 0, 0.4) 0px 8px 24px;
+  --shadow-glow: rgba(201, 168, 76, 0.15) 0px 0px 60px;
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-body);
+  background: var(--bg-deep);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(201, 168, 76, 0.3);
+  color: var(--text-base);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-warm);
+  border-radius: 2px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes goldPulse {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+@keyframes pageReveal {
+  from { clip-path: inset(0 0 0 100%); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes vignetteIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
